@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Entropy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Text Entropy</h1>
+      <button id="sampleBtn" class="secondary">Sample</button>
+    </header>
+
+    <textarea id="text" spellcheck="false" placeholder="Paste text"></textarea>
+
+    <section class="headline">
+      <div><span class="label">Estimate</span><span id="estBits" class="big">–</span><span id="estModel" class="muted"></span></div>
+      <div><span class="label">Characters</span><span id="nChars" class="big">0</span><span id="nBytes" class="muted"></span></div>
+      <div><span class="label">Bits / char</span><span id="estRate" class="big">–</span></div>
+    </section>
+
+    <table id="models">
+      <thead><tr><th>Model</th><th>Bits / char</th><th>Total bits</th></tr></thead>
+      <tbody>
+        <tr id="row-shannon"><td>English, 0.6–1.3 bits/char</td><td>0.6–1.3</td><td class="total"></td></tr>
+        <tr id="row-lm">
+          <td>
+            <select id="lmSelect" aria-label="Language model">
+              <option value="smollm2-135m" data-name="SmolLM2 135M">SmolLM2 135M · 120–180 MB</option>
+              <option value="smollm2-360m" data-name="SmolLM2 360M">SmolLM2 360M · 390 MB</option>
+            </select>
+            <button id="lmBtn" class="small">Load</button>
+            <span id="lmStatus" class="muted"></span>
+          </td>
+          <td class="rate"></td><td class="total"></td>
+        </tr>
+        <tr id="row-ngram"><td>N-gram, primed on 1 MB of books <span id="ngramStatus" class="muted"></span></td><td class="rate"></td><td class="total"></td></tr>
+        <tr id="row-local"><td>N-gram, text only</td><td class="rate"></td><td class="total"></td></tr>
+        <tr id="row-deflate"><td>Deflate</td><td class="rate"></td><td class="total"></td></tr>
+        <tr id="row-unigram"><td>Character frequencies</td><td class="rate"></td><td class="total"></td></tr>
+      </tbody>
+    </table>
+
+    <section id="heatSection" hidden>
+      <div class="heat-bar">
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="heatModel" value="ngram" checked /> N-gram</label>
+          <label><input type="radio" name="heatModel" value="lm" disabled /> Language model</label>
+        </div>
+        <span id="hover" class="muted"></span>
+      </div>
+      <div id="legend" class="legend"></div>
+      <div id="heat" class="heat"></div>
+      <p id="heatNote" class="muted"></p>
+    </section>
+  </main>
+  <script src="entropy.js"></script>
+</body>
+</html>
