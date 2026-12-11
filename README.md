@@ -7,6 +7,7 @@ and runs in the browser; `site/` is served as is.
 |---|---|
 | Text Entropy | [`site/entropy/`](site/entropy) at `/entropy/` |
 | SHA-256 Flow | [`site/sha256/`](site/sha256) at `/sha256/` |
+| Zero Knowledge: 3-Coloring | [`site/zk-coloring/`](site/zk-coloring) at `/zk-coloring/` |
 
 ```bash
 python3 -m http.server 8011 --directory site   # http://127.0.0.1:8011
@@ -48,6 +49,15 @@ from `sha256.js`, which keeps all intermediate state.
   added into H, and the final H flies into the digest.
 
 Messages are capped at 119 bytes (two blocks) so the byte strip stays readable.
+
+## Zero Knowledge: 3-Coloring
+
+The GMW zero-knowledge proof that a graph is 3-colorable. Draw a graph (or load a
+preset), color it by clicking nodes or with Auto-color (a backtracking search, up to
+40 nodes), and lock it in. Each round the prover permutes the three colors, commits
+to every node as SHA-256(color | nonce), the verifier picks a random edge, and the
+prover opens its two endpoints. Locking in an invalid coloring makes the prover a
+cheater, and the stats show how fast the verifier catches one.
 
 ## Deploy
 
