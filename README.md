@@ -6,6 +6,7 @@ and runs in the browser; `site/` is served as is.
 | Widget | Path |
 |---|---|
 | Text Entropy | [`site/entropy/`](site/entropy) at `/entropy/` |
+| SHA-256 Flow | [`site/sha256/`](site/sha256) at `/sha256/` |
 
 ```bash
 python3 -m http.server 8011 --directory site   # http://127.0.0.1:8011
@@ -30,6 +31,23 @@ text, so its total bits is an upper bound; the headline is the smallest.
   surprisal.
 
 Moved from `labs/entropy` in crischai1/crischai.com, where its history is.
+
+## SHA-256 Flow
+
+One animated canvas (`flow.js`) on a single timeline from the typed message to the
+digest, driven by a master slider, play, step and speed controls. Every value comes
+from `sha256.js`, which keeps all intermediate state.
+
+- The message's bytes drop into 512-bit blocks, followed by the padding bits.
+- Each block's words become W0 to W15. For each later word, copies of the source
+  rows lift into a workspace, split into their rotated and shifted copies, slide
+  (bits wrap or fall off and keep the color of their original position), XOR
+  together, add, and drop into place.
+- Each of the 64 rounds lifts e, f, g, h, a, b, c, K and W the same way into Σ1,
+  Ch, T1, Σ0, Maj and T2, then the registers shift down. The block's result is
+  added into H, and the final H flies into the digest.
+
+Messages are capped at 119 bytes (two blocks) so the byte strip stays readable.
 
 ## Deploy
 
