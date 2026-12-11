@@ -66,6 +66,7 @@ button {
   cursor: pointer;
   white-space: nowrap;
 }
+.controls button { text-align: center; }
 button.secondary { background: transparent; color: var(--accent); }
 button:disabled { opacity: 0.45; cursor: default; }
 select {
@@ -124,7 +125,7 @@ svg { display: block; width: 100%; aspect-ratio: 3 / 2; user-select: none; -webk
 .status b { color: var(--ink); font-weight: 600; }
 .status .warn { color: var(--bad); }
 .status .ok { color: var(--good); }
-#lockBtn.cheat { background: var(--bad); border-color: var(--bad); }
+#lockBtn.cheat { background: #c93636; border-color: #c93636; color: #fff; }
 
 /* ---------- protocol ---------- */
 .steps { list-style: none; display: flex; gap: 4px; padding: 0; margin: 0 0 8px; counter-reset: s; flex-wrap: wrap; }
@@ -141,7 +142,7 @@ svg { display: block; width: 100%; aspect-ratio: 3 / 2; user-select: none; -webk
 .steps li.now { background: var(--accent); border-color: var(--accent); color: #fff; }
 .caption { min-height: 42px; margin: 0 0 10px; max-width: 900px; }
 .speed { color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
-.cheat {
+.cheat-note {
   margin: 10px 0 0; padding: 8px 12px; border-radius: 8px;
   border: 1px solid var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent);
 }
@@ -178,7 +179,7 @@ svg { display: block; width: 100%; aspect-ratio: 3 / 2; user-select: none; -webk
 .verdict.warn { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); }
 
 /* edge highlight in protocol */
-.edge.hot { stroke: var(--accent); stroke-width: 7; filter: drop-shadow(0 0 5px var(--accent)); }
+.edge.hot { stroke: var(--accent); }
 .edge.chosen { stroke: var(--accent); stroke-width: 6; }
 .edge.pass { stroke: var(--good); stroke-width: 6; filter: drop-shadow(0 0 4px var(--good)); }
 .edge.fail { stroke: var(--bad); stroke-width: 6; filter: drop-shadow(0 0 4px var(--bad)); }
@@ -192,7 +193,6 @@ svg { display: block; width: 100%; aspect-ratio: 3 / 2; user-select: none; -webk
 .pbody { fill: var(--pad); }
 .khole { fill: #3a3220; }
 .hash { font: 600 7.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #dfe3ea; text-anchor: middle; letter-spacing: 0.3px; }
-.lock.hot .box { stroke: var(--accent); stroke-width: 3; }
 .lock.chosen .box { stroke: var(--accent); stroke-width: 3; }
 
 /* stats */

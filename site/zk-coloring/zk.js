@@ -434,6 +434,16 @@ function keyIcon() {
 	return s;
 }
 
+// Size a button to its widest label so the controls don't shift as it changes.
+function fixWidth(btn, labels) {
+	const cur = btn.textContent;
+	btn.style.minWidth = "";
+	let w = 0;
+	for (const t of labels) { btn.textContent = t; w = Math.max(w, btn.getBoundingClientRect().width); }
+	btn.textContent = cur;
+	btn.style.minWidth = Math.ceil(w) + "px";
+}
+
 function setStepUI() {
 	const lis = $("steps").children;
 	for (let i = 0; i < lis.length; i++) {
@@ -473,6 +483,8 @@ function startProtocol() {
 		: "";
 	resetViews();
 	renderStats();
+	fixWidth($("stepBtn"), PHASES.map((ph) => "Next: " + ph.label));
+	fixWidth($("playBtn"), ["Auto ▶", "Stop ⏸"]);
 	setStepUI();
 	window.scrollTo({ top: $("protocol").offsetTop - 12, behavior: "smooth" });
 }
@@ -587,23 +599,21 @@ async function phLock() {
 	P.hashes = await guard(Promise.all(P.colors.map((c, i) => sha256hex(`${NAMES[c]}|${P.nonces[i]}`))));
 	const locks = P.nodes.map((n, i) => makeLock(P.p.lockLayer, n, P.hashes[i], true));
 	P.p.locks = locks;
-	const stagger = Math.min(70, 900 / P.nodes.length);
-	await Promise.all(locks.map((lk, i) => {
+	await Promise.all(locks.map((lk) => {
 		lk.inner.style.opacity = 0;
-		const d = i * stagger;
 		return Promise.all([
 			anim(lk.inner, [
 				{ transform: "translateY(-80px) scale(1.5) rotate(-12deg)", opacity: 0 },
 				{ transform: "translateY(5px) scale(0.95) rotate(2deg)", opacity: 1, offset: 0.65 },
 				{ transform: "translateY(-3px) scale(1.02)", opacity: 1, offset: 0.82 },
 				{ transform: "translateY(0) scale(1)", opacity: 1 },
-			], 560, { delay: d, easing: "ease-in" }),
+			], 560, { easing: "ease-in" }),
 			// Shackle snaps shut as the box lands.
 			anim(lk.shackle, [
 				{ transform: "translateY(-5px)" },
 				{ transform: "translateY(-5px)", offset: 0.85 },
 				{ transform: "translateY(0)" },
-			], 700, { delay: d }),
+			], 700),
 		]);
 	}));
 	$("pNote").innerHTML = `${P.nodes.length} boxes locked. The prover can still see inside; nobody else can.`;
@@ -653,11 +663,11 @@ async function phChallenge() {
 
 	const hot = (j, on, cls = "hot") => {
 		P.v.edges[j].classList.toggle(cls, on);
-		for (const v of P.edges[j]) P.v.locks[v].outer.classList.toggle(cls, on);
+		if (cls !== "hot") for (const v of P.edges[j]) P.v.locks[v].outer.classList.toggle(cls, on);
 	};
 	// Roulette: hop between random edges, each hop a little slower, landing on `chosen`.
 	const delays = [];
-	for (let d = 45; d < 420; d *= 1.11) delays.push(d);
+	for (let d = 35; d < 300; d *= 1.11) delays.push(d);
 	let prev = -1;
 	for (let t = 0; t < delays.length; t++) {
 		let j = t === delays.length - 1 ? chosen : randInt(m);
@@ -673,8 +683,8 @@ async function phChallenge() {
 	// Landed: blink, then mark as chosen.
 	slot.classList.add("land");
 	for (let i = 0; i < 3; i++) {
-		hot(chosen, false); await sleep(110);
-		hot(chosen, true); await sleep(130);
+		hot(chosen, false); await sleep(90);
+		hot(chosen, true); await sleep(100);
 	}
 	hot(chosen, false);
 	hot(chosen, true, "chosen");
