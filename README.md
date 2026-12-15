@@ -8,6 +8,7 @@ and runs in the browser; `site/` is served as is.
 | Text Entropy | [`site/entropy/`](site/entropy) at `/entropy/` |
 | SHA-256 Flow | [`site/sha256/`](site/sha256) at `/sha256/` |
 | Zero Knowledge: 3-Coloring | [`site/zk-coloring/`](site/zk-coloring) at `/zk-coloring/` |
+| Zero Knowledge: Sudoku | [`site/zk-sudoku/`](site/zk-sudoku) at `/zk-sudoku/` |
 
 ```bash
 python3 -m http.server 8011 --directory site   # http://127.0.0.1:8011
@@ -58,6 +59,17 @@ preset), color it by clicking nodes or with Auto-color (a backtracking search, u
 to every node as SHA-256(color | nonce), the verifier picks a random edge, and the
 prover opens its two endpoints. Locking in an invalid coloring makes the prover a
 cheater, and the stats show how fast the verifier catches one.
+
+## Zero Knowledge: Sudoku
+
+The commitment-based zero-knowledge proof that a sudoku has a solution (Gradwohl,
+Naor, Pinkas and Rothblum, 2007), on 4×4, 9×9, 16×16 and 25×25 grids. Load or type a puzzle, fill it
+in by hand or with Solve, and lock it in. Each round the prover relabels the digits,
+commits to every cell as SHA-256(digit | nonce), the verifier picks one of 3n + 1
+challenges (a row, a column, a box or the clues), and the prover opens those cells.
+Opened clues must be a relabeling of the printed ones. The Cheat menu makes invalid
+solutions, including one that only the clue check can catch. The Challenge menu forces
+the verifier's pick; forced rounds don't count toward its confidence.
 
 ## Deploy
 
